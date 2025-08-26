@@ -1,0 +1,304 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Web Calculator&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Simple spinner for loading state */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.loader {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 4px solid #f3f3f3;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-top: 4px solid #3498db;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 24px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>animation: spin 2s linear infinite;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>@keyframes spin {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>0% { transform: rotate(0deg); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>100% { transform: rotate(360deg); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-50 text-gray-800"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-4xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;header class="mb-8 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h1 class="text-3xl sm:text-4xl font-bold text-gray-900"&gt;Website Cost Calculator&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="text-gray-600 mt-2"&gt;Estimate the cost of your next web project.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;main id="calculator-container" class="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;!-- Calculator sections will be dynamically inserted here --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;footer class="mt-10 pt-6 border-t border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-white p-6 rounded-lg shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-semibold mb-4 text-gray-900"&gt;Project Estimate&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="space-y-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-center text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-gray-600"&gt;Subtotal&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="subtotal" class="font-semibold text-gray-900"&gt;$0.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-center text-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-gray-600"&gt;Contingency (10%)&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="contingency" class="font-semibold text-gray-900"&gt;$0.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;hr class="my-2 border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="flex justify-between items-center text-2xl font-bold"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="text-gray-900"&gt;Grand Total&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span id="grand-total" class="text-blue-600"&gt;$0.00&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>&lt;div class="mt-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="reset-btn" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-6 rounded-lg transition duration-300 ease-in-out"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Reset Calculator</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/footer&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- DATA ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// An array of objects to hold all the calculator items.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// This makes it easy to manage and render the items dynamically.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const calculatorData = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>category: 'Platform',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'website-type', name: 'Website Type', details: 'Select: WordPress or Squarespace', type: 'dropdown', options: ['WordPress', 'Squarespace'], unitCost: 0, quantity: 1, dependsOn: null },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'platform-wp', name: 'Platform Cost (WordPress)', details: 'Hosting, SSL, Domain', unitCost: 129, quantity: 1, dependsOn: 'WordPress' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'platform-sq', name: 'Platform Cost (Squarespace)', details: 'Hosting, SSL, Domain', unitCost: 300, quantity: 0, dependsOn: 'Squarespace' },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'base-package', name: 'Base Package', details: '3 Hours of meetings &amp; Wireframe', unitCost: 3000, quantity: 1 }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>category: 'Page Design',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'templated-pages', name: 'Templated Pages (beyond base)', details: 'Extra templates beyond base', unitCost: 300, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'additional-page', name: 'Additional Page (Old Template)', details: 'Reusing an old template, flat $150/page', unitCost: 150, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'baby-show-page', name: 'Baby Show Page (&lt; 200 Words)', details: '2-3 Images, &lt; 200 words', unitCost: 125, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'hyperlink-page', name: 'Hyperlink Page', details: 'Reduced flat fee, Embed / iFrame use', unitCost: 125, quantity: 0 }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>category: 'Copy Writing',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'small-page', name: 'Small Page (250–500 words)', details: '2 hrs @ $175/hr', unitCost: 350, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'medium-page', name: 'Medium Pages (501-750 words)', details: '3 hrs @ $175/hr', unitCost: 525, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'large-page', name: 'Large Page (751–1000 words)', details: '4 hrs @ $175/hr', unitCost: 700, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'xl-page', name: 'EXTRA Large Page (1001+ words)', details: '6 hrs @ $200/hr', unitCost: 1200, quantity: 0 }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>category: 'Creative Assets',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'stock-photos-small', name: 'Stock Photos (10-20)', details: 'Basic photo package', unitCost: 178.80, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'stock-photos-medium', name: 'Stock Photos (20-50)', details: 'Medium photo package', unitCost: 275, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'stock-photos-large', name: 'Stock Photos (51-700)', details: 'Large photo package', unitCost: 478.80, quantity: 0 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'stock-photo-video', name: 'Stock Photo &amp; Video Mix (25 files)', details: 'Mixed media package', unitCost: 275, quantity: 0 }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>category: 'Analytics &amp; Geek Work',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>items: [</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'ga4-gtm', name: 'GA4 &amp; GTM &amp; Clarity', details: 'Standard $150', unitCost: 150, quantity: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'basic-seo', name: 'Basic SEO Setup', details: 'On-page SEO for main pages', unitCost: 500, quantity: 1 },</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>{ id: 'advanced-seo', name: 'Advanced SEO', details: 'In-depth keyword research &amp; strategy', unitCost: 1500, quantity: 0 }</p>
+<p class="p1"><span class="Apple-converted-space">                </span>]</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- FUNCTIONS ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Formats a number into a currency string (e.g., $1,234.56)</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {number} amount - The number to format.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @returns {string} The formatted currency string.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function formatCurrency(amount) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return new Intl.NumberFormat('en-US', {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>style: 'currency',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currency: 'USD',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>minimumFractionDigits: 2</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}).format(amount);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Renders all the calculator items to the DOM.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* It loops through the calculatorData and creates the HTML for each section and item.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderCalculator() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const container = document.getElementById('calculator-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!container) return; // Safety check</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let html = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculatorData.forEach(section =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-6 rounded-lg shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h2 class="text-xl sm:text-2xl font-semibold mb-4 border-b pb-3 text-gray-900"&gt;${section.category}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>section.items.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalCost = item.quantity * item.unitCost;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const isDependent = item.dependsOn &amp;&amp; item.dependsOn !== 'WordPress'; // Initially hide Squarespace</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const hiddenClass = isDependent ? 'hidden' : '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="row-${item.id}" class="grid grid-cols-12 gap-4 items-center ${hiddenClass}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Item Name and Details --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="col-span-12 sm:col-span-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;label for="${item.id}" class="font-medium text-gray-700"&gt;${item.name}&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-sm text-gray-500"&gt;${item.details}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Unit Cost --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="col-span-4 sm:col-span-2 text-left sm:text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span class="text-gray-600"&gt;${formatCurrency(item.unitCost)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Quantity Input --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="col-span-4 sm:col-span-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (item.type === 'dropdown') {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;select id="${item.id}" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>${item.options.map(opt =&gt; `&lt;option value="${opt}" ${opt === 'WordPress' ? 'selected' : ''}&gt;${opt}&lt;/option&gt;`).join('')}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input type="number" id="${item.id}" value="${item.quantity}" min="0" class="w-full p-2 border border-gray-300 rounded-md shadow-sm text-center focus:ring-blue-500 focus:border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;!-- Total Cost --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="col-span-4 sm:col-span-2 text-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;span id="total-${item.id}" class="font-semibold text-gray-800"&gt;${formatCurrency(totalCost)}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>html += `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>container.innerHTML = html;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Calculates the total cost of all items and updates the summary.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function calculateTotal() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const subtotalEl = document.getElementById('subtotal');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const contingencyEl = document.getElementById('contingency');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const grandTotalEl = document.getElementById('grand-total');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const websiteTypeEl = document.getElementById('website-type');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!subtotalEl || !contingencyEl || !grandTotalEl || !websiteTypeEl) return; // Safety check</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let subtotal = 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const websiteType = websiteTypeEl.value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculatorData.forEach(section =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>section.items.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const inputEl = document.getElementById(item.id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (item.type === 'dropdown' || !inputEl) return;<span class="Apple-converted-space"> </span></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>let quantity = parseFloat(inputEl.value) || 0;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (item.dependsOn) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const rowEl = document.getElementById(`row-${item.id}`);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (item.dependsOn === websiteType) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>quantity = 1;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>if (rowEl) rowEl.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>quantity = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>if (rowEl) rowEl.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>inputEl.value = quantity;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalItemCost = quantity * item.unitCost;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>subtotal += totalItemCost;</p>
+<p class="p2"><span class="Apple-converted-space">                    </span></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const totalEl = document.getElementById(`total-${item.id}`);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (totalEl) totalEl.innerText = formatCurrency(totalItemCost);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const contingency = subtotal * 0.10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const grandTotal = subtotal + contingency;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>subtotalEl.innerText = formatCurrency(subtotal);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>contingencyEl.innerText = formatCurrency(contingency);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>grandTotalEl.innerText = formatCurrency(grandTotal);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Adds event listeners to all input fields to trigger recalculation on change.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addEventListeners() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculatorData.forEach(section =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>section.items.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const inputEl = document.getElementById(item.id);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (inputEl) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>inputEl.addEventListener('input', calculateTotal);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>inputEl.addEventListener('change', calculateTotal);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const resetButton = document.getElementById('reset-btn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(resetButton) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resetButton.addEventListener('click', resetCalculator);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Resets the calculator to its initial state.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function resetCalculator() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderCalculator();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>addEventListeners();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateTotal();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Main initialization function.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function init() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderCalculator();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>addEventListeners();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>calculateTotal();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- INITIALIZATION ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// This ensures the script runs only after the entire page is loaded.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', init);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
